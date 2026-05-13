@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moxio — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+
+    /* ========== reset & base ========== */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg:      #050d1e;
+      --bg2:     #080f22;
+      --bg3:     #0c1530;
+      --accent:  #4d9fff;
+      --accent2: #7dc8ff;
+      --text:    #bdd0ee;
+      --muted:   #5e7ca0;
+      --white:   #e8f1ff;
+      --border:  rgba(77,159,255,0.14);
+      --card:    rgba(8,18,44,0.8);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ========== background decoration ========== */
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(77,159,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77,159,255,0.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -300px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 700px;
+      background: radial-gradient(ellipse at center, rgba(77,159,255,0.07) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ========== navbar ========== */
+
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 7%;
+      background: rgba(5,13,30,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.25s;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ========== hero ========== */
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 130px 7% 80px;
+      overflow: hidden;
+    }
+
+    .hero-content { max-width: 720px; }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards ease-out;
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      line-height: 1.04;
+      color: var(--white);
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.25s forwards ease-out;
+    }
+
+    .hero-title .hl {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .hl::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      animation: lineGrow 0.7s 1s forwards ease-out;
+    }
+
+    @keyframes lineGrow {
+      to { width: 100%; }
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.4s forwards ease-out;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 13px 32px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+      border-radius: 8px;
+      transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.55s forwards ease-out;
+    }
+
+    .hero-cta:hover {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 28px rgba(77,159,255,0.3);
+    }
+
+    /* particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particles span {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp 7s infinite ease-in-out;
+    }
+
+    .particles span:nth-child(1) { left: 68%; top: 35%; animation-delay: 0s;   animation-duration: 8s; }
+    .particles span:nth-child(2) { left: 82%; top: 50%; animation-delay: 1.8s; animation-duration: 10s; }
+    .particles span:nth-child(3) { left: 58%; top: 65%; animation-delay: 3.5s; animation-duration: 7s; }
+    .particles span:nth-child(4) { left: 76%; top: 22%; animation-delay: 5s;   animation-duration: 9s; }
+    .particles span:nth-child(5) { left: 91%; top: 44%; animation-delay: 2s;   animation-duration: 11s; }
+    .particles span:nth-child(6) { left: 52%; top: 78%; animation-delay: 6.5s; animation-duration: 8s; }
+    .particles span:nth-child(7) { left: 88%; top: 70%; animation-delay: 4s;   animation-duration: 9s; }
+
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) scale(1); }
+      20%  { opacity: 0.55; }
+      80%  { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-90px) scale(0.4); }
+    }
+
+    /* ========== section base ========== */
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 7%;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+      color: var(--white);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 44px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-top: 9px;
+    }
+
+    /* ========== about ========== */
+
+    #about { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); }
+
+    .about-body {
+      margin: 36px 0 50px;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-body p { color: var(--text); font-size: 0.97rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 26px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(77,159,255,0.32);
+      box-shadow: 0 6px 32px rgba(77,159,255,0.09);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+    .card ul li {
+      font-size: 0.9rem;
+      color: var(--text);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+      top: 4px;
+    }
+
+    .card ul li em { color: var(--accent2); font-style: normal; }
+
+    /* ========== gallery ========== */
+
+    #gallery { background: var(--bg2); }
+
+    .gallery-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 440px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+    .gitem {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.28s, box-shadow 0.28s;
+    }
+
+    .gitem:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 14px 40px rgba(77,159,255,0.2);
+    }
+
+    .gitem img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gitem:hover img { transform: scale(1.08); }
+
+    .gitem-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(77,159,255,0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.28s;
+    }
+
+    .gitem:hover .gitem-shine { opacity: 1; }
+
+    /* ========== commissions ========== */
+
+    #commissions { background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%); }
+
+    .comm-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 8px 0 44px;
+    }
+
+    .comm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) { .comm-grid { grid-template-columns: 1fr; } }
+
+    .ccard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .ccard:hover {
+      transform: translateY(-5px);
+      border-color: rgba(77,159,255,0.35);
+      box-shadow: 0 10px 36px rgba(77,159,255,0.1);
+    }
+
+    .ccard-icon { font-size: 1.9rem; }
+
+    .ccard h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .ccard p { font-size: 0.88rem; color: var(--muted); flex-grow: 1; }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .badge {
+      padding: 2px 9px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge.usd { background: rgba(77,159,255,0.12); color: var(--accent); }
+    .badge.rbx { background: rgba(255,199,77,0.1);  color: #ffc74d; }
+
+    .comm-footer {
+      margin-top: 46px;
+      text-align: center;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .comm-footer strong { color: var(--accent); }
+
+    /* ========== contact / outro ========== */
+
+    #contact {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .outro-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .outro-wrap h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      color: var(--white);
+    }
+
+    .outro-wrap p {
+      max-width: 540px;
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .outro-wrap p strong { color: var(--accent); }
+
+    .disc-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 14px 38px;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.93rem;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .disc-btn:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(77,159,255,0.35);
+    }
+
+    /* ========== footer ========== */
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 22px 7%;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ========== scroll reveal ========== */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.d1 { transition-delay: 0.1s; }
+    .reveal.d2 { transition-delay: 0.2s; }
+    .reveal.d3 { transition-delay: 0.3s; }
+    .reveal.d4 { transition-delay: 0.4s; }
+
+    /* ========== keyframes ========== */
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- nav -->
+  <nav class="navbar">
+    <span class="nav-logo">moxio.</span>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#gallery">gallery</a></li>
+      <li><a href="#commissions">commissions</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">roblox creator &amp; developer</p>
+      <h1 class="hero-title">Hey, I'm <span class="hl">Moxio</span></h1>
+      <p class="hero-sub">7+ years building worlds, models, and systems on Roblox.</p>
+      <a href="#about" class="hero-cta">learn more ↓</a>
+    </div>
+    <div class="particles" aria-hidden="true">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- about -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title reveal">About Me</h2>
+
+      <div class="about-body reveal d1">
+        <p>Hello! I am Moxio, Mox for short. I'm a multidisplinary creator on roblox. I develop games for fun. In total, I have over 7+ years of experience in development. Although my primary is modeling and building, I can additionally script in luau (i still learn new things to this day). I'm a guy who loves linux and is passionate about AI! I like knowing how things work and I try to know a bit of everything.</p>
+        <p>I've worked on SEVERAL projects in the past, some of my notable contributions are Exit 8, Flight RP, International Flight RP, Blox Tower Survival, Baux AI, Titanic Simulator (Unplayable as of now), and A LOT MORE!!</p>
+      </div>
+
+      <div class="cards">
+        <div class="card reveal d2">
+          <h3>Qualifications</h3>
+          <ul>
+            <li>Successfully managed many games, and coordinated with several teams</li>
+            <li>Graduated IGCSE ICT, Mastered the web authoring course (HTML, LUA ETC) — This course covered many things such as foundational concepts of web development, OOP (Object Oriented Programming), Java and all that.</li>
+            <li>Owned several groups; Placeholder studios, Delta Softworks, Rigline Animator</li>
+          </ul>
+        </div>
+        <div class="card reveal d3">
+          <h3>What I'm Currently Doing</h3>
+          <ul>
+            <li>Working on <em>'The Ruins'</em> (my own horror game)</li>
+            <li>Learning more of luau (extended)</li>
+            <li>Web developing actively and experimenting</li>
+            <li>Makin AI systems</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- gallery -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title reveal">Model Gallery</h2>
+      <p class="gallery-note reveal d1">A few things I've built.</p>
+      <div class="gallery-grid">
+        <div class="gitem reveal d1"><img src="ID_01.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d2"><img src="ID_02.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d3"><img src="ID_03.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d4"><img src="ID_04.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d1"><img src="ID_05.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d2"><img src="ID_06.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d3"><img src="ID_07.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+        <div class="gitem reveal d4"><img src="ID_08.png" alt="Model" loading="lazy" /><div class="gitem-shine"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- commissions -->
+  <section id="commissions">
+    <div class="container">
+      <h2 class="section-title reveal">Commissions</h2>
+      <p class="comm-sub reveal d1">USD and robux price</p>
+      <div class="comm-grid">
+
+        <div class="ccard reveal d1">
+          <div class="ccard-icon">🧱</div>
+          <h3>Modeling & Building</h3>
+          <p>Detailed 3D models, environments, and full game maps. Low-poly to high-detail, your call.</p>
+          <div class="price-row"><span class="badge usd">USD</span> ask for quote</div>
+          <div class="price-row"><span class="badge rbx">Robux</span> ask for quote</div>
+        </div>
+
+        <div class="ccard reveal d2">
+          <div class="ccard-icon">⚙️</div>
+          <h3>Scripting (Luau)</h3>
+          <p>Game systems, mechanics, UI, AI behaviour and more. Clean code, properly commented.</p>
+          <div class="price-row"><span class="badge usd">USD</span> ask for quote</div>
+          <div class="price-row"><span class="badge rbx">Robux</span> ask for quote</div>
+        </div>
+
+        <div class="ccard reveal d3">
+          <div class="ccard-icon">🌐</div>
+          <h3>Web Development</h3>
+          <p>Portfolios, landing pages, simple web apps. Hand-coded, no template garbage.</p>
+          <div class="price-row"><span class="badge usd">USD</span> ask for quote</div>
+          <div class="price-row"><span class="badge rbx">Robux</span> N/A</div>
+        </div>
+
+      </div>
+      <p class="comm-footer reveal d2">DM me on Discord for exact pricing — <strong>.moxio</strong></p>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="outro-wrap">
+        <h2 class="reveal">Thanks for stopping by.</h2>
+        <p class="reveal d1">
+          I hope you liked my portfolio, contact me on discord, <strong>.moxio</strong><br />
+          I am active 24/7, so you can contact me for scripting work, models or even website making
+        </p>
+        <a href="#" class="disc-btn reveal d2">Contact on Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Moxio — built by hand</p>
+  </footer>
+
+  <script>
+    // scroll reveal
+    const items = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    items.forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
